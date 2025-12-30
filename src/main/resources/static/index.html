@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring Boot + htmx Active Search</title>
+    <!-- Use a newer htmx version or keep consistent with your project -->
+    <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .htmx-indicator { opacity: 0.5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+<h2>Live Search Demo with htmx</h2>
+<p>Type to search for users (simulated results):</p>
+
+<input class="form-control" type="search" name="q"
+       placeholder="Start typing to search..."
+       hx-get="/search"
+       hx-trigger="keyup changed delay:500ms, search"
+       hx-target="#results"
+       hx-indicator="#spinner">
+
+<span id="spinner" class="htmx-indicator">Searching...</span>
+
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+    </tr>
+    </thead>
+    <tbody id="results">
+    <!-- Initial empty or load all on page load if desired -->
+    <tr><td colspan="3">Type above to see live results</td></tr>
+    </tbody>
+</table>
+</body>
+</html>
